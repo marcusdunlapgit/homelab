@@ -1,0 +1,87 @@
+# Home Lab: Virtualization, Self-Hosting & Security
+
+A hands-on home lab built on a small-form-factor PC running **Proxmox VE**. It hosts self-hosted services in containers. It also includes an **isolated attack lab** behind an **OPNsense** firewall for practicing offensive and defensive security.
+
+Every build is documented step by step, including the problems I hit and how I fixed them.
+
+---
+
+## Lab at a glance
+
+| Component | Role | Platform |
+|---|---|---|
+| Proxmox VE 9.2 | Hypervisor | Lenovo ThinkCentre (i5-13420H, 16 GB RAM, 512 GB NVMe) |
+| CT 100 `docker` | Docker host for self-hosted apps | Debian 13 LXC (unprivileged) |
+| Kavita | Self-hosted library with per-user access control | Docker Compose |
+| qBittorrent | Staged but **kept off** until it can run behind a VPN tunnel | Docker Compose |
+| CT 102 `pihole` | Network-wide DNS ad blocking | Debian 13 LXC |
+| VM 101 OPNsense | Firewall between the home LAN and the isolated lab | OPNsense 26.7 |
+| Kali Linux | Attack machine | VirtualBox VM on a MacBook |
+| Metasploitable / DVWA | Vulnerable targets *(coming next)* | VMs on the isolated lab network |
+
+---
+
+## Network design
+
+```mermaid
+flowchart LR
+    Internet((Internet)) --- Router[Home router<br/>192.168.1.1]
+
+    subgraph LAN["Home LAN 192.168.1.0/24 (vmbr0)"]
+        Router --- PVE[Proxmox host<br/>192.168.1.20]
+        Router --- Kali[Kali VM<br/>192.168.1.40<br/>VirtualBox bridged]
+        PVE --- CT100[CT 100 Docker<br/>192.168.1.21]
+        PVE --- CT102[CT 102 Pi-hole<br/>192.168.1.22]
+        PVE --- OPNWAN[OPNsense WAN<br/>192.168.1.30]
+    end
+
+    subgraph LAB["Isolated lab 10.10.10.0/24 (vmbr1, no physical port)"]
+        OPNLAN[OPNsense LAN<br/>10.10.10.1] --- MSF[Metasploitable<br/>10.10.10.10]
+        OPNLAN --- DVWA[DVWA<br/>10.10.10.11]
+    end
+
+    OPNWAN === OPNLAN
+    Kali -. "static route<br/>10.10.10.0/24 via .30" .-> OPNWAN
+```
+
+**Isolation rules**
+- `vmbr1` is a Proxmox bridge with **no physical NIC**. The only way in or out is through OPNsense.
+- On the OPNsense **WAN**, only the Kali VM's address (firewall alias `Kali`) may reach the lab subnet. One more rule lets the management laptop reach the firewall's web GUI over HTTPS. Everything else is blocked.
+- On the OPNsense **LAN**, the default "allow LAN to any" rules are **disabled**. Vulnerable lab machines can't reach the home network or the internet.
+- *"Disable reply-to"* is enabled. Without it, OPNsense sends replies for WAN-side hosts to the gateway instead of straight back to the Kali VM.
+
+---
+
+## Build write-ups
+
+| # | Write-up | Skills shown |
+|---|---|---|
+| 01 | [Proxmox host install](docs/01-proxmox-host.md) | Bare-metal hypervisor install, repos, networking, VLAN-aware bridge |
+| 02 | [Docker in an LXC container](docs/02-docker-ct.md) | Unprivileged LXC, nesting/keyctl, mount points, Docker official repo |
+| 03 | [Kavita: self-hosted app with access control](docs/03-kavita.md) | Docker Compose, least privilege, role-based access |
+| 04 | [OPNsense + isolated lab network](docs/04-opnsense-lab.md) | Firewall rules, aliases, network segmentation |
+| 05 | [Kali attack VM](docs/05-kali.md) | ISO checksum verification, static IP + routing, snapshots |
+
+---
+
+## Security practices used throughout
+
+- **Least privilege:** containers are unprivileged. App users get only the libraries and roles they need.
+- **Segmentation:** vulnerable machines live on a network with no route out.
+- **Nothing exposed to the internet:** no port forwarding. Remote access is planned through a private overlay VPN only.
+- **Verify downloads:** ISOs are checked against official SHA256 checksums before use.
+- **Snapshots before testing:** the Kali VM has a clean baseline snapshot to roll back to.
+- **No secrets in this repo:** configs are cleaned, and passwords and keys are never committed.
+
+---
+
+## Roadmap
+
+- [x] Proxmox host, Docker CT, Kavita, Pi-hole
+- [x] OPNsense firewall and isolated lab network
+- [x] Kali attack VM with verified lab access
+- [ ] Metasploitable 2 + DVWA targets, and an isolation test (prove the lab can't get out)
+- [ ] First attack write-ups (recon → exploitation → report)
+- [ ] Active Directory lab (domain controller + Windows client)
+- [ ] SIEM / log monitoring (e.g. Wazuh)
+- [ ] VPN tunnel (Gluetun) for download containers

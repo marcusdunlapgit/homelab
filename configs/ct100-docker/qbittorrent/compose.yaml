@@ -1,0 +1,19 @@
+# /opt/qbittorrent/compose.yaml on CT 100
+# Deliberately NOT started: it will run only behind a VPN tunnel (Gluetun),
+# so torrent traffic never leaves through the home IP.
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Chicago
+    volumes:
+      - /opt/qbittorrent/config:/config
+      - /downloads:/downloads
+    ports:
+      - 8080:8080
+      - 6881:6881
+      - 6881:6881/udp
+    restart: "no"   # stays OFF until a VPN is added

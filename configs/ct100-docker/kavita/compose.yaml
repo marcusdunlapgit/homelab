@@ -1,0 +1,15 @@
+# /opt/kavita/compose.yaml on CT 100
+services:
+  kavita:
+    image: lscr.io/linuxserver/kavita:latest
+    container_name: kavita
+    environment:
+      - PUID=1000          # non-root "media" user
+      - PGID=1000
+      - TZ=America/Chicago
+    volumes:
+      - /opt/kavita/config:/config
+      - /books:/data
+    ports:
+      - 5000:5000          # LAN only, never port-forwarded
+    restart: unless-stopped
