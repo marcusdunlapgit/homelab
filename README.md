@@ -45,7 +45,7 @@ flowchart LR
     end
 
     OPNWAN === OPNLAN
-    Kali -. "static route<br/>10.10.10.0/24 via .30" .-> OPNWAN
+    Kali -.->|"static route via .30"| OPNWAN
 ```
 
 **Isolation rules**
