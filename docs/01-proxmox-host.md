@@ -28,6 +28,8 @@ Turn a small-form-factor PC into a hypervisor that can run containers and VMs fo
 | 192.168.1.20 | Proxmox host |
 | 192.168.1.21 | CT 100: Docker |
 | 192.168.1.22 | CT 102: Pi-hole |
+| 192.168.1.24 | VM 103: osTicket (Windows 11) |
+| 192.168.1.25 | VM 104: Ubuntu Server |
 | 192.168.1.30 | OPNsense WAN |
 | 192.168.1.40 | Kali VM |
 | 10.10.10.0/24 | Isolated lab (behind OPNsense) |

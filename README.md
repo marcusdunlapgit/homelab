@@ -16,6 +16,8 @@ Every build is documented step by step, including the problems I hit and how I f
 | qBittorrent | Staged but **kept off** until it can run behind a VPN tunnel | Docker Compose |
 | CT 102 `pihole` | Network-wide DNS ad blocking | Debian 13 LXC |
 | VM 101 OPNsense | Firewall between the home LAN and the isolated lab | OPNsense 26.7 |
+| VM 103 `osticket` | Help desk ticketing system *(in progress)* | Windows 11 Pro, RDP |
+| VM 104 `ubuntu-srv` | Linux server administration practice | Ubuntu Server 26.04, SSH key-only |
 | Kali Linux | Attack machine | VirtualBox VM on a MacBook |
 | Metasploitable / DVWA | Vulnerable targets *(coming next)* | VMs on the isolated lab network |
 
@@ -32,6 +34,8 @@ flowchart LR
         Router --- Kali[Kali VM<br/>192.168.1.40<br/>VirtualBox bridged]
         PVE --- CT100[CT 100 Docker<br/>192.168.1.21]
         PVE --- CT102[CT 102 Pi-hole<br/>192.168.1.22]
+        PVE --- VM103[VM 103 osTicket<br/>192.168.1.24]
+        PVE --- VM104[VM 104 Ubuntu Server<br/>192.168.1.25]
         PVE --- OPNWAN[OPNsense WAN<br/>192.168.1.30]
     end
 
@@ -61,6 +65,7 @@ flowchart LR
 | 03 | [Kavita: self-hosted app with access control](docs/03-kavita.md) | Docker Compose, least privilege, role-based access |
 | 04 | [OPNsense + isolated lab network](docs/04-opnsense-lab.md) | Firewall rules, aliases, network segmentation |
 | 05 | [Kali attack VM](docs/05-kali.md) | ISO checksum verification, static IP + routing, snapshots |
+| 06 | [Backups, restore testing & hardening](docs/06-backups-and-hardening.md) | Patching, TOTP 2FA, backup retention, disaster recovery testing |
 
 ---
 
@@ -71,6 +76,8 @@ flowchart LR
 - **Nothing exposed to the internet:** no port forwarding. Remote access is planned through a private overlay VPN only.
 - **Verify downloads:** ISOs are checked against official SHA256 checksums before use.
 - **Snapshots before testing:** the Kali VM has a clean baseline snapshot to roll back to.
+- **Tested backups:** nightly backups of every guest, and a restore test to prove they work.
+- **MFA on the hypervisor:** the Proxmox admin login needs a TOTP code.
 - **No secrets in this repo:** configs are cleaned, and passwords and keys are never committed.
 
 ---
@@ -80,6 +87,9 @@ flowchart LR
 - [x] Proxmox host, Docker CT, Kavita, Pi-hole
 - [x] OPNsense firewall and isolated lab network
 - [x] Kali attack VM with verified lab access
+- [x] Nightly backups with a tested restore, and TOTP 2FA on Proxmox
+- [ ] Off-host backup copy (external drive) and a UPS with automatic shutdown
+- [ ] osTicket help desk (VM 103) and Ubuntu Server administration (VM 104) write-ups
 - [ ] Metasploitable 2 + DVWA targets, and an isolation test (prove the lab can't get out)
 - [ ] First attack write-ups (recon → exploitation → report)
 - [ ] Active Directory lab (domain controller + Windows client)
