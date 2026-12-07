@@ -69,6 +69,7 @@ flowchart LR
 | 07 | [Ubuntu Server: hardening, firewall & recovery](docs/07-ubuntu-server.md) | SSH keys, UFW, unattended-upgrades, fail2ban, least privilege, lockout recovery |
 | 08 | [osTicket help desk: install on Windows 11](docs/08-osticket-install.md) | IIS + CGI, PHP, MySQL, file permissions, troubleshooting a 404 |
 | 09 | [osTicket help desk: post-install configuration](docs/09-osticket-config.md) | Time sync, roles, departments, teams, agents, users, SLAs, help topics |
+| 10 | [osTicket help desk: ticket lifecycle](docs/10-osticket-ticket-lifecycle.md) | Triage, SLAs, escalation, least privilege, 3 tickets resolved within SLA |
 
 ---
 
@@ -96,7 +97,7 @@ flowchart LR
 - [x] Ubuntu Server part 2: users/sudo, UFW, unattended-upgrades, fail2ban (each verified)
 - [x] osTicket help desk (VM 103) install write-up
 - [x] osTicket post-install configuration (doc 09)
-- [ ] osTicket ticket lifecycle practice (doc 10)
+- [x] osTicket ticket lifecycle practice (doc 10)
 - [ ] Metasploitable 2 + DVWA targets, and an isolation test (prove the lab can't get out)
 - [ ] First attack write-ups (recon → exploitation → report)
 - [ ] Active Directory lab (domain controller + Windows client)
