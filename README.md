@@ -68,6 +68,7 @@ flowchart LR
 | 06 | [Backups, restore testing & hardening](docs/06-backups-and-hardening.md) | Patching, TOTP 2FA, backup retention, disaster recovery testing |
 | 07 | [Ubuntu Server: hardening, firewall & recovery](docs/07-ubuntu-server.md) | SSH keys, UFW, unattended-upgrades, fail2ban, least privilege, lockout recovery |
 | 08 | [osTicket help desk: install on Windows 11](docs/08-osticket-install.md) | IIS + CGI, PHP, MySQL, file permissions, troubleshooting a 404 |
+| 09 | [osTicket help desk: post-install configuration](docs/09-osticket-config.md) | Time sync, roles, departments, teams, agents, users, SLAs, help topics |
 
 ---
 
@@ -94,7 +95,8 @@ flowchart LR
 - [x] Ubuntu Server (VM 104): SSH key-only login and hardening
 - [x] Ubuntu Server part 2: users/sudo, UFW, unattended-upgrades, fail2ban (each verified)
 - [x] osTicket help desk (VM 103) install write-up
-- [ ] osTicket post-install setup + ticket lifecycle (doc 09)
+- [x] osTicket post-install configuration (doc 09)
+- [ ] osTicket ticket lifecycle practice (doc 10)
 - [ ] Metasploitable 2 + DVWA targets, and an isolation test (prove the lab can't get out)
 - [ ] First attack write-ups (recon → exploitation → report)
 - [ ] Active Directory lab (domain controller + Windows client)
