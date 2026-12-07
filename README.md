@@ -66,7 +66,7 @@ flowchart LR
 | 04 | [OPNsense + isolated lab network](docs/04-opnsense-lab.md) | Firewall rules, aliases, network segmentation |
 | 05 | [Kali attack VM](docs/05-kali.md) | ISO checksum verification, static IP + routing, snapshots |
 | 06 | [Backups, restore testing & hardening](docs/06-backups-and-hardening.md) | Patching, TOTP 2FA, backup retention, disaster recovery testing |
-| 07 | [Ubuntu Server: SSH keys & hardening](docs/07-ubuntu-server.md) | Static IP, ED25519 keys, sshd hardening, patching |
+| 07 | [Ubuntu Server: hardening, firewall & recovery](docs/07-ubuntu-server.md) | SSH keys, UFW, unattended-upgrades, fail2ban, least privilege, lockout recovery |
 
 ---
 
@@ -91,7 +91,7 @@ flowchart LR
 - [x] Nightly backups with a tested restore, and TOTP 2FA on Proxmox
 - [ ] Off-host backup copy (external drive) and a UPS with automatic shutdown
 - [x] Ubuntu Server (VM 104): SSH key-only login and hardening
-- [ ] Ubuntu Server part 2: users/sudo, UFW, unattended-upgrades, fail2ban
+- [x] Ubuntu Server part 2: users/sudo, UFW, unattended-upgrades, fail2ban (each verified)
 - [ ] osTicket help desk (VM 103) write-up
 - [ ] Metasploitable 2 + DVWA targets, and an isolation test (prove the lab can't get out)
 - [ ] First attack write-ups (recon → exploitation → report)
